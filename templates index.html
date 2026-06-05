@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Todoアプリ</title>
+</head>
+<body>
+    <h1>Todoアプリ</h1>
+
+    <!-- 追加フォーム -->
+    <form action="/add" method="post">
+        <input type="text" name="title" placeholder="やることを入力">
+        <button type="submit">追加</button>
+    </form>
+
+    <hr>
+
+    <!-- 一覧表示 -->
+    <ul>
+        {% for todo in todos %}
+        <li>
+            {% if todo.done %}
+                <s>{{ todo.title }}</s>
+            {% else %}
+                {{ todo.title }}
+            {% endif %}
+
+            [<a href="/toggle/{{ todo.id }}">切替</a>]
+            [<a href="/delete/{{ todo.id }}">削除</a>]
+        </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
